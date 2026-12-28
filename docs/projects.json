@@ -1,0 +1,65 @@
+[
+  {
+    "path": "./[2016]自制scratch小游戏/",
+    "thumbnail": "",
+    "title": "自制 Scratch 小游戏",
+    "date": "2016-01",
+    "description": "小学时期断续制作的“皇室战争”风格策略小游戏，包含推塔、招兵与技能设计。项目虽显粗糙，却展现了早期对游戏机制的探索。",
+    "category": "游戏开发 · Scratch 3",
+    "displayDate": "约 2016 年；录屏于 2019-08-02"
+  },
+  {
+    "path": "./[2017]自制unity弹一弹小游戏复刻/",
+    "thumbnail": "",
+    "title": "自制 Unity「弹一弹」小游戏复刻",
+    "date": "2017-01",
+    "description": "参考微信小游戏「弹一弹」，自学 Unity，在一个周末内完成可游玩的主体逻辑，并打包了安卓版本。",
+    "category": "游戏开发 · Unity",
+    "displayDate": "2017 年首次结项；2020-04-17 修改"
+  },
+  {
+    "path": "./[2020]C4D双足机器人建模动画/",
+    "thumbnail": "",
+    "title": "C4D 双足机器人建模动画",
+    "date": "2020-02-14",
+    "description": "学习 Cinema 4D 制作双足机器人，完成材质、骨骼绑定和动画，并保留源文件、渲染图与导出视频。",
+    "category": "三维建模 · Cinema 4D",
+    "displayDate": "2020-02-14"
+  },
+  {
+    "path": "./[2020]自制unity小游戏演示视频/",
+    "thumbnail": "",
+    "title": "Unity 小游戏练习与演示",
+    "date": "2020-03-10",
+    "description": "收录两个练手作品：参照教学流程制作的 Flappy Bird 复刻，以及使用开源素材练习的 2D 横版平台跳跃游戏。",
+    "category": "游戏开发 · Unity",
+    "displayDate": "视频录制于 2020-03-10"
+  },
+  {
+    "path": "./[2020]自制unity小游戏topdown shooter/",
+    "thumbnail": "",
+    "title": "Unity 俯视角射击游戏",
+    "date": "2020-06-14",
+    "description": "独立制作的 2D 俯视角射击游戏，拥有完整游戏逻辑、自行设计的贴图和简易特效。",
+    "category": "游戏开发 · Unity",
+    "displayDate": "2020-06-14"
+  },
+  {
+    "path": "./[2021]circuit drawer v2/",
+    "thumbnail": "",
+    "title": "circuit drawer v2 电路图绘制工具",
+    "date": "2021-06-24",
+    "description": "为初中物理电路图绘制设计的轻量工具，可自定义添加电阻、电表等元件，并一键复制以便编辑。",
+    "category": "软件开发 · Python / Tkinter",
+    "displayDate": "演示录制于 2021-06-24；2021-06-28 结项"
+  },
+  {
+    "path": "./[2021]青创赛/",
+    "thumbnail": "",
+    "title": "青创赛 · 听障人士辅助设备",
+    "date": "2021-12",
+    "description": "在学校科创社团老师指导下，围绕协助听障人士的辅助设备开展学习与制作，并参加青创赛。原始 README 标注项目文件暂不上传。",
+    "category": "科创实践 · Wonderbits",
+    "displayDate": "2021-12 — 2022-02"
+  }
+]
