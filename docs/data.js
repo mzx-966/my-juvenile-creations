@@ -1,6 +1,6 @@
 const PROJECT = {
-  title: "成长实践 · 项目记录",
-  subtitle: "从小学到高中 · 2016 — 2022",
+  title: "成长实践项目记录",
+  subtitle: "从小学到高中 · 2016 — 2024",
   intro: "从游戏开发到编程工具，再到科创实践，这里收录了我初中到高中期间学习实践项目的简介与时间记录。每份记录都可以点开查看详细介绍页面。",
   tags: ["Scratch", "Unity", "Cinema 4D", "Python", "科创实践","嵌入式开发","What's Next?"],
   sort: "asc"
@@ -69,6 +69,41 @@ const PROJECTS = [
     text: "在学校科创社团老师指导下，围绕协助听障人士的辅助设备开展学习与制作，并参加青创赛。原项目 README 标注暂不上传项目文件。",
     path: "./projects/youth-innovation/index.html",
     thumbnail: "null.png"
+  },
+  {
+    date: "2021-06-27",
+    label: "2021-06-27",
+    title: "自制收音机 · NDW-183",
+    category: "电子制作 · FM 调频",
+    text: "从散件开始焊接、装配和调台，花了约六小时，最终收到了 12 个广播电台。",
+    path: "./projects/diy-radio/index.html",
+    thumbnail: "./projects/diy-radio/media/9.jpg"
+  },
+  {
+    date: "2021-07-10",
+    label: "2021-07-10",
+    title: "音乐频谱蓝牙音箱",
+    category: "电子制作 · 蓝牙音频",
+    text: "逐个焊接并测试 96 颗 LED，装好双喇叭和亚克力外壳，让频谱灯跟着音乐跳动。",
+    path: "./projects/bluetooth-speaker/index.html",
+    thumbnail: "./projects/bluetooth-speaker/media/9.jpg"
+  },
+  {
+    date: "2021-07-11",
+    label: "2021 年 7 月 · 7 月 11 日首次发布",
+    title: "可编程指尖陀螺 · TJ-56-271",
+    category: "嵌入式开发 · POV 旋转显示",
+    text: "用霍尔元件检测转速，控制 24 颗 LED 依次闪烁，利用视觉暂留在旋转中显示文字和图案。",
+    path: "./projects/programmable-spinner/index.html",
+    thumbnail: "./projects/programmable-spinner/media/poster.jpg"
+  },
+  {
+    date: "2024-10-01",
+    label: "2024-10-01 至 10-04",
+    title: "UNIKi 2.4G 遥控赛车",
+    category: "电子制作 · 无线遥控",
+    text: "国庆假期用四天装配并调试一辆裸机赛车。拆车前留下了十张照片和两段试车视频。",
+    path: "./projects/rc-car/index.html",
+    thumbnail: "./projects/rc-car/media/poster2.jpg"
   }
 ];
-

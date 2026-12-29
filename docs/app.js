@@ -19,6 +19,7 @@
 
   function renderProjects() {
     const projects = [...PROJECTS].sort((a, b) => {
+      if (!a.date || !b.date) return Number(Boolean(b.date)) - Number(Boolean(a.date));
       const difference = new Date(a.date) - new Date(b.date);
       return ascending ? difference : -difference;
     });
@@ -29,9 +30,10 @@
     for (const project of projects) {
       const entry = document.createElement("article");
       entry.className = "entry";
+      entry.id = project.path.split("/").at(-2);
       const date = document.createElement("p");
       date.className = "date";
-      date.textContent = project.date.slice(0, 4);
+      date.textContent = project.date ? project.date.slice(0, 4) : "日期待补充";
       const label = document.createElement("span");
       label.className = "date-label";
       label.textContent = project.label;

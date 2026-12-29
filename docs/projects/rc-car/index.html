@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIKI 2.4G 遥控赛车（裸机版）· 2024 国庆四天制作记录</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0f17;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{text-align:center;padding:56px 16px 26px;background:radial-gradient(ellipse at top,#10240f,#0b0f17 70%)}
+.badge{display:inline-block;background:linear-gradient(90deg,#ffd400,#ff5b00);color:#201400;font-weight:800;padding:6px 18px;border-radius:20px;font-size:20px;letter-spacing:1px}
+h1{font-size:clamp(25px,5vw,40px);margin:12px 0 4px}.sub{color:#9fb2c4}.sub b{color:#7CFC00}
+.tags span{display:inline-block;border:1px solid #2b3a4a;border-radius:12px;padding:2px 10px;margin:4px;font-size:13px;color:#ffd54a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+.stat{background:#111826;border:1px solid #1f2b3a;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:#7CFC00}.stat small{color:#9fb2c4}
+.memory{border-left:4px solid #ff5b00;background:#1a120c;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:16.5px}
+h2{color:#7CFC00;margin:34px 0 8px;border-bottom:1px solid #1f2b3a;padding-bottom:6px}
+.timeline{border-left:3px solid #2d5c22;margin-left:10px;padding-left:26px}
+.entry{position:relative;margin:20px 0;background:#0f1621;border:1px solid #1c2836;border-radius:12px;padding:13px 15px}
+.entry:before{content:attr(data-n);position:absolute;left:-40px;top:11px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ffd400,#ff5b00);color:#201400;font-weight:800;text-align:center;line-height:26px;font-size:13px}
+.entry h3{color:#ffd400;font-size:18px}.entry .t{font-size:13px;color:#7CFC00}
+figure{margin:9px 0;text-align:center}figure img{max-width:100%;border-radius:8px;cursor:zoom-in;border:1px solid #22303f}
+figcaption{font-size:13px;color:#9fb2c4;margin-top:3px}
+video{width:100%;max-width:854px;border-radius:10px;border:1px solid #22303f}
+ul{padding-left:22px}li{margin:5px 0}.btn{display:inline-block;margin:6px;padding:8px 16px;border-radius:18px;background:linear-gradient(90deg,#ffd400,#ff5b00);color:#201400;font-weight:800;text-decoration:none}
+footer{text-align:center;color:#6b7d8e;padding:26px 0;font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:99}.lb img{max-width:96%;max-height:86%}.lb p{color:#fff;margin-top:6px;font-size:14px}.lb b{position:absolute;top:10px;right:18px;color:#fff;font-size:28px;cursor:pointer}
+</style>
+<link rel="stylesheet" href="../archive-nav.css">
+</head><body>
+<nav class="archive-nav"><a href="../../index.html#rc-car">← 返回项目时间线</a></nav>
+<header><span class="badge">🚗 2024.10.01 — 10.04 · 国庆假期</span>
+<h1>UNIKi / RuiLong 2.4G 遥控赛车 · 裸机版</h1>
+<p class="sub">没有机壳，纯粹裸机跑着玩｜调试完成 → 零件拆作他用 → <b>照片和视频就是它现在的全部</b></p>
+<div class="tags"><span>UNIKi 套件</span><span>Ruilongmaker 2.4G Emitter</span><span>电机驱动</span><span>锂电池</span><span>面包板/洞洞板</span><span>遥控调试</span></div></header>
+<div class="wrap">
+<div class="stats"><div class="stat"><b>4 天</b><small>10.01–10.04</small></div><div class="stat"><b>4</b><small>黄色大脚车轮</small></div><div class="stat"><b>2 段</b><small>演示视频</small></div><div class="stat"><b>0</b><small>机壳（裸机）</small></div></div>
+
+<div class="memory"><b>📌 这个项目为什么只剩照片和视频？</b><br>
+2024 年国庆假期（10 月 1 日～4 日）做出来的。套件本身不带车壳，就是一块板 + 四个轮子 + 电机，裸机在桌上/地上跑。调试完成后，因为要拿零件去做别的项目，车就被拆了，电机、轮子、遥控板都分到了新项目里。<br>
+<b>幸好当时拍了 10 张照片、录了 2 段视频</b>——不然这个"国庆四天"的项目，连它长什么样都想不起来了。</div>
+
+<h2>📦 套件是什么（看包装卡）</h2>
+<p>1.jpg 是套件里的说明卡：印着 <b>UNIKI / GR·RLorld（RuiLong 睿龙创客）</b>，路线图上写着「① 课程案例 → ② 程序接线 → ③ 源码原理图」，旁边还有 Scratch 小图标——说明这是个**图形化编程 + 接线学习**的开源小车套件。4.jpg 里遥控器还包在原装自封袋，标签写着 <b>“2.4G Emitter · RL3EB240xxx · www.ruilongmaker.cc”</b>，板子丝印提示“开机前，同时按住 A 与 C，上电复位”——这是 2.4G 遥控器配对的步骤。</p>
+<figure><img src="media/1.jpg"><figcaption>1.jpg 套件说明卡：课程案例 → 程序接线 → 源码原理图</figcaption></figure>
+<figure><img src="media/4.jpg"><figcaption>4.jpg 原装袋里的 2.4G 遥控器（Emitter）与锂电池</figcaption></figure>
+
+<h2>🛠 2024.10.01–10.04 · 四天时间线</h2>
+<div class="timeline">
+
+<div class="entry" data-n="1"><span class="t">10月1日 · DAY 1 拆箱装轮</span><h3>四个大黄轮 + 螺丝刀</h3>
+<p>桌面上摊开：四个黄色轮毂 + 黑色轮胎、绿色电池、电机、螺丝刀、尖嘴钳。先机械后电气——轮子、电机固定好，后面接线才不会推来推去。</p>
+<figure><img src="media/2.jpg"><figcaption>2.jpg 装轮子和电机（手边就是螺丝刀和钳子）</figcaption></figure></div>
+
+<div class="entry" data-n="2"><span class="t">10月1–2日 · 电池与主控上车</span><h3>四节 18650 电池组 + 短线连轮</h3>
+<p>电池组用红黑线直接连到电机，主控板（蓝色 USB 口）和遥控器隔着玻璃盒摆好——这是在确认“每个轮子转的方向对不对”。</p>
+<figure><img src="media/3.jpg"><figcaption>3.jpg 电池、轮子、主控板首次同框</figcaption></figure>
+<figure><img src="media/5.jpg"><figcaption>5.jpg 电池仓特写：绿色 18650 ×4，红黑线分正负</figcaption></figure>
+<figure><img src="media/5_bat.jpg"><figcaption>↑ 电池组局部放大</figcaption></figure></div>
+
+<div class="entry" data-n="3"><span class="t">10月2日 · 遥控配对</span><h3>手机当“图传屏”，手指在遥控器上试按键</h3>
+<p>左手拿 2.4G 手柄、右手拿手机，手机上是遥控/调试页面；前面是电机、驱动板和一桌零件。按“开机前同时按住 A 与 C，再上电”完成对频——第一次摇杆有反应的时候最激动。</p>
+<figure><img src="media/9.jpg"><figcaption>9.jpg（实为第 5 张机位）手握遥控器 + 手机调试界面，前景是电机和驱动板</figcaption></figure></div>
+
+<div class="entry" data-n="4"><span class="t">10月2–3日 · 连线大战</span><h3>笔记本 + 洞洞板 + 一大把杜邦线</h3>
+<p>戴眼镜低头对着笔记本，左边是电池板和小车底盘——边看教程/代码边接线，这是最考验耐心的一段：电源、地、信号，一根都不能错。</p>
+<figure><img src="media/6.jpg"><figcaption>6.jpg 电脑前一刻不停：查资料、改程序、接线</figcaption></figure></div>
+
+<div class="entry" data-n="5"><span class="t">10月3日 · 电路齐活</span><h3>电机逐个上轮，底盘排排站</h3>
+<p>四组“电机+轮子”一字排开，红黑线汇到中间，电池组放在前面。旁边就是那块印满引脚名的 <b>黄色学习底板</b>（上面一整列 GND / 5V / 3.3V / D0~D13 / A0~A5 丝印），所有线都插在这块板上。</p>
+<figure><img src="media/7.jpg"><figcaption>7.jpg 半成品底盘：四个电机轮排排站</figcaption></figure></div>
+
+<div class="entry" data-n="6"><span class="t">10月3–4日 · 全车电路</span><h3>黄底板 + 蓝色传感器板 + 电池</h3>
+<p>俯拍这张最能说明“裸机”两个字：黄色学习板、绿电池、蓝色小板（带按键和 LED）、红色电位器/开关，一圈圈杜邦线，右边还有手机在录第一次跑动。底板最下排丝印写着“UART/IIC”等接口名。</p>
+<figure><img src="media/8.jpg"><figcaption>8.jpg 全车电路俯拍</figcaption></figure>
+<figure><img src="media/8_wheels.jpg"><figcaption>↑ 轮子与底板接口局部</figcaption></figure></div>
+
+<div class="entry" data-n="7"><span class="t">10月4日 · 调试完成 🏁</span><h3>裸机跑起来了！</h3>
+<p>没有车壳，线全露在外面，但四个轮子稳稳着地，遥控一推就走、一打就转。桌上那块纸垫子上还留着画线的“赛道”。</p>
+<figure><img src="media/10.jpg"><figcaption>10.jpg 成品（裸机）：线材飞舞，但真的能遥控跑</figcaption></figure>
+<video src="media/demo2.mp4" poster="media/poster2.jpg" controls preload="none"></video>
+<figcaption>▶ 遥控调试视频 16 秒（原片带 weibo 水印，已转码 faststart）</figcaption>
+<br>
+<video src="media/demo1.mp4" poster="media/poster1.jpg" controls preload="none"></video>
+<figcaption>▶ 半成品测试视频 12 秒：手拿遥控器，电机和底盘在桌上抖动</figcaption></div>
+</div>
+
+<h2>🧩 拆掉之前，它教会我的</h2>
+<ul>
+<li><b>先机械、后电气</b>：轮子电机装稳了，接线才不会被扯松</li>
+<li><b>2.4G 对频有仪式感</b>：按住 A+C 再上电，灯一闪就配上了</li>
+<li><b>裸机的好处</b>：每个焊点、每根线都看得见，出问题一眼找到</li>
+<li><b>裸机的坏处</b>：线会被轮子卷，跑两圈就得重新理线</li>
+<li><b>零件拆去下一个项目，才是它最大的价值</b>：电机、轮子、遥控板后来都去了新项目</li>
+<li><b>幸好拍了照、录了像</b>：项目会消失，记录不会</li>
+</ul>
+</div>
+<nav class="archive-nav"><a href="../../index.html#rc-car">← 返回项目时间线</a></nav>
+<footer>UNIKi 2.4G 遥控赛车 · 2024.10.01–10.04 国庆假期 · 裸机已拆，记录长存</footer>
+<div class="lb" id="lb"><b onclick="document.getElementById('lb').style.display='none'">✕</b><img id="lbi"><p id="lbp"></p></div>
+<script src="project.js"></script></body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音乐频谱蓝牙音箱 DIY · 开发过程记录</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0f17;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{text-align:center;padding:60px 16px 30px;background:radial-gradient(ellipse at top,#123,#0b0f17 70%)}
+.badge{display:inline-block;background:linear-gradient(90deg,#ff2d95,#00d4ff);color:#fff;font-weight:700;padding:6px 18px;border-radius:20px;font-size:20px;letter-spacing:1px}
+h1{font-size:clamp(26px,5vw,42px);margin:14px 0 6px}
+.sub{color:#9fb2c4}.sub b{color:#ffd54a}
+.tags span{display:inline-block;border:1px solid #2b3a4a;border-radius:12px;padding:2px 10px;margin:4px;font-size:13px;color:#7ee0c8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.stat{background:#111826;border:1px solid #1f2b3a;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:#00d4ff}.stat small{color:#9fb2c4}
+blockquote{border-left:4px solid #ff2d95;background:#15101a;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:17px}
+blockquote cite{display:block;color:#9fb2c4;font-size:14px;margin-top:4px}
+h2{color:#00d4ff;margin:36px 0 10px;border-bottom:1px solid #1f2b3a;padding-bottom:6px}
+.timeline{border-left:3px solid #24405c;margin-left:10px;padding-left:26px}
+.entry{position:relative;margin:22px 0;background:#0f1621;border:1px solid #1c2836;border-radius:12px;padding:14px 16px}
+.entry:before{content:attr(data-n);position:absolute;left:-40px;top:12px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ff2d95,#00d4ff);color:#0b0f17;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.entry h3{color:#ffd54a;font-size:18px}.entry .t{font-size:13px;color:#7ee0c8}
+figure{margin:10px 0;text-align:center}figure img{max-width:100%;border-radius:8px;cursor:zoom-in;border:1px solid #22303f}
+figcaption{font-size:13px;color:#9fb2c4;margin-top:4px}
+video{width:100%;max-width:854px;border-radius:10px;border:1px solid #22303f}
+ul{padding-left:22px}li{margin:5px 0}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column}.lb img{max-width:96%;max-height:86%}.lb p{color:#fff;margin-top:8px}.lb b{position:absolute;top:10px;right:18px;color:#fff;font-size:30px;cursor:pointer}
+.btn{display:inline-block;margin:8px;padding:8px 18px;border-radius:20px;background:linear-gradient(90deg,#ff2d95,#00d4ff);color:#0b0f17;font-weight:700;text-decoration:none}
+footer{text-align:center;color:#6b7d8e;padding:30px 0;font-size:13px}
+</style>
+<link rel="stylesheet" href="../archive-nav.css">
+</head><body>
+<nav class="archive-nav"><a href="../../index.html#bluetooth-speaker">← 返回项目时间线</a></nav>
+<header><span class="badge">🗓 2021.07.10 晚</span>
+<h1>🎵 音乐频谱蓝牙音箱 DIY</h1>
+<p class="sub">DI-Y 声控频谱 3W 小功放音响 · <b>96 个小灯</b>，逐个焊接测试 · 妈妈 2021-07-11 微博留档</p>
+<div class="tags"><span>蓝牙音频</span><span>3W 功放</span><span>LED 频谱</span><span>亚克力外壳</span><span>双喇叭</span><span>DIY 套件</span></div></header>
+<div class="wrap">
+<div class="stats"><div class="stat"><b>96</b><small>频谱 LED</small></div><div class="stat"><b>2</b><small>喇叭</small></div><div class="stat"><b>15″</b><small>演示视频</small></div><div class="stat"><b>第2个</b><small>2021 焊接项目</small></div></div>
+<h2>🗓 日期从哪来 · 微博留档</h2>
+<blockquote>“20210711#电子元器件#<b>昨晚制作</b>，音乐频谱蓝牙音箱 DI-Y 声控频谱 3w 小工放音响，这一次很过瘾，频谱上有<b>96 个小灯</b>需要焊接，散碎的元件逐个焊接测试，全靠耐心才能完成。音乐播放时，频谱好闪烁啊😊”
+<cite>—— 妈妈 2021-07-11 发的微博（@yx1388）。“昨晚”= <b>2021 年 7 月 10 日（周六）晚上</b>。幸好有妈妈当时发了微博，否则都记不得具体时间了。指尖陀螺（07-11）和收音机（06-27）的日期也是这样留下来的。</cite></blockquote>
+<figure><img src="media/wb_header.jpg" alt="微博原文"><figcaption>微博原帖截图放大（点图看大图）</figcaption></figure>
+<figure><img src="media/10.jpg" alt="微博九宫格"><figcaption>10.jpg 微博九宫格原图：散件全景 → 频谱板正反面 → 焊接特写 → 第一次点亮 → 成品闪烁</figcaption></figure>
+
+<h2>🔧 2021.07.10 周六 · 制作时间线</h2>
+<div class="timeline">
+<div class="entry" data-n="1"><span class="t">STEP 01 · 拆包清点</span><h3>一堆散件和线</h3>
+<p>两条频谱 LED 长板、蓝牙/功放小板、红黑喇叭线、杜邦线、USB 充电口和小元件袋——光看这一堆就知道今晚不简单。</p>
+<figure><img src="media/1.jpg"><figcaption>1.jpg 所有套件散件摊在纸箱上</figcaption></figure></div>
+
+<div class="entry" data-n="2"><span class="t">STEP 02 · 96 个灯位</span><h3>频谱板正面：8×12 个方格子</h3>
+<p>拿起一块板对着光看，密密麻麻 <b>96 个 LED 位</b>（8 行 × 12 列）——妈妈微博里说的“96 个小灯”就是它们。每一个都要弯脚、插入、焊接、剪脚、测试。</p>
+<figure><img src="media/2.jpg"><figcaption>2.jpg 频谱板正面，背后是元件盒</figcaption></figure></div>
+
+<div class="entry" data-n="3"><span class="t">STEP 03 · 读懂背面</span><h3>背面丝印：RES / CAP / IC 分区</h3>
+<p>翻到背面，丝印把电阻（RES）、电容（CAP）、芯片（IC）区域标得清清楚楚，右下角一排焊盘是电源和音频输入。旁边电池盒上印着“出口品质”。</p>
+<figure><img src="media/3.jpg"><figcaption>3.jpg 频谱板背面丝印</figcaption></figure>
+<figure><img src="media/3_silk.jpg"><figcaption>丝印局部放大：RES / CAP / IC 标识</figcaption></figure></div>
+
+<div class="entry" data-n="4"><span class="t">STEP 04 · 焊第一个喇叭</span><h3>妈妈拍了一张我在认真焊接的照片，必须要全神贯注</h3>
+<p>戴着眼镜、头几乎贴到桌面，左手捏着小喇叭、右手握烙铁——喇叭太小、焊盘太近，手一抖就虚焊。那会儿整个房间只有烙铁“滋”的一声。</p>
+<figure><img src="media/4.jpg"><figcaption>4.jpg（妈妈 2021.07.11 微博同款照片）专注焊接小喇叭</figcaption></figure></div>
+
+<div class="entry" data-n="5"><span class="t">STEP 05 · 一个个焊灯</span><h3>96 颗 LED，逐个焊接测试</h3>
+<p>用螺丝刀把 LED 脚一个个弯好、插进板子，焊一颗、测一颗。极性不能反，亮度要一致——<b>全靠耐心才能完成</b>。</p>
+<figure><img src="media/5.jpg"><figcaption>5.jpg LED 逐个插入焊接</figcaption></figure></div>
+
+<div class="entry" data-n="6"><span class="t">STEP 06 · 装旋钮</span><h3>焊好电位器（音量/功能旋钮）</h3>
+<p>又是妈妈拍的一张认真制作的照片：旋钮焊在蓝牙板边缘，上手得能拧得动、不出杂音。</p>
+<figure><img src="media/6.jpg"><figcaption>6.jpg 焊接电位器旋钮</figcaption></figure></div>
+
+<div class="entry" data-n="7"><span class="t">STEP 07 · 飞线连接</span><h3>蓝牙板 ↔ 频谱板 ↔ 两个喇叭</h3>
+<p>杜邦线 + 红黑线在空中搭起“桥”：音频信号送给频谱板做声控，功放输出推两个喇叭，USB 负责充电和供电。最乱也最关键的一步。</p>
+<figure><img src="media/7.jpg"><figcaption>7.jpg 飞线连接，台灯下像一座小城市</figcaption></figure></div>
+
+<div class="entry" data-n="8"><span class="t">STEP 08 · 第一次点亮 🎉</span><h3>绿蓝红全亮！</h3>
+<p>通电那一刻，96 个灯全部亮起来，绿、蓝、红一格一格排开，底下的喇叭和电池开始工作——成了！</p>
+<figure><img src="media/8.jpg"><figcaption>8.jpg 第一次全亮点亮</figcaption></figure></div>
+
+<div class="entry" data-n="9"><span class="t">STEP 09 · 装进亚克力壳</span><h3>成品：音乐一响，频谱跟着跳</h3>
+<p>透明亚克力外壳一装，灯全透出来。放首歌，频谱随节奏上下闪烁——妈妈那句“音乐播放时，频谱好闪烁啊”就是这一刻。</p>
+<figure><img src="media/9.jpg"><figcaption>9.jpg 成品：每一列灯随音乐跳动</figcaption></figure>
+<video src="media/demo.mp4" poster="media/poster.jpg" controls preload="none"></video>
+<figcaption>▶ 15 秒实拍演示（原视频 640×480，已转码 faststart）</figcaption></div>
+</div>
+
+<h2>💡 这活儿教会我的几件事</h2>
+<ul><li><b>96 颗灯 = 96 次耐心</b>：一颗反向、一颗虚焊，整列就不亮</li><li>先矮后高、先小后大：电阻/二极管 → LED → 电容 → 大件</li><li>焊完一颗测一颗，比全部焊完再排查轻松十倍</li><li>飞线要留长度、分颜色：红正黑负，杜邦线走边</li><li>亚克力壳最后装，装早了焊不到里面的焊点</li><li><b>幸好妈妈发了微博</b>，2021.07.10 这个夜晚才被记住</li></ul>
+</div>
+<nav class="archive-nav"><a href="../../index.html#bluetooth-speaker">← 返回项目时间线</a></nav>
+<footer>音乐频谱蓝牙音箱 · 制作于 2021.07.10（周六晚）· 日期依据妈妈 2021-07-11 微博<br>系列项目：指尖陀螺（2021.07.11）· 收音机 NDW-183（2021.06.27）· 蓝牙频谱音箱（2021.07.10）</footer>
+<div class="lb" id="lb"><b onclick="document.getElementById('lb').style.display='none'">✕</b><img id="lbi"><p id="lbp"></p></div>
+<script src="project.js"></script>
+</body></html>

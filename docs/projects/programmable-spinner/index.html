@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TJ-56-271 三叶指尖陀螺 · 开发记录 | Build Log</title>
+<meta name="description" content="2021年夏天做的 POV 视觉暂留 LED 三叶指尖陀螺：24 颗贴片 LED、霍尔测速、自动适配转速显示文字。完整制作过程照片 + 成品演示视频。">
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--sub:#8b949e;--accent:#58a6ff;--accent2:#3fb950;--warn:#f0883e;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding-bottom:60px;-webkit-text-size-adjust:100%;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+  img{display:block;}
+  /* 封面 */
+  header{text-align:center;padding:56px 20px 38px;background:radial-gradient(1200px 300px at 50% -40%,#1f6feb55,transparent),linear-gradient(180deg,#161b22,#0d1117);border-bottom:1px solid var(--line);}
+  header .badge{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--accent2);border:1px solid var(--accent2);border-radius:20px;padding:2px 12px;margin-bottom:14px;}
+  header h1{font-size:33px;line-height:1.35;margin-bottom:6px;}
+  header .en{color:var(--sub);font-size:14px;letter-spacing:1px;}
+  header .meta{margin-top:12px;color:var(--sub);font-size:15px;}
+  header .meta b{color:var(--accent2);}
+  .tags{margin-top:14px;}
+  .tags span{display:inline-block;background:#21262d;color:var(--accent);font-size:12.5px;padding:4px 12px;border-radius:20px;margin:3px;}
+  /* 速览卡 */
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 40px;}
+  .spec div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .spec dt{color:var(--sub);font-size:12.5px;}
+  .spec dd{font-size:16px;font-weight:600;margin-top:2px;}
+  .intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;border-radius:8px;margin-bottom:14px;color:#c9d3dc;}
+  .quote{border-left:3px solid var(--warn);background:#1c1510;color:#e8d9c8;padding:12px 16px;border-radius:8px;margin-bottom:44px;font-size:14.5px;}
+  .quote cite{display:block;color:var(--warn);font-style:normal;font-size:13px;margin-top:4px;}
+  /* 时间线 */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));}
+  .entry{position:relative;margin-bottom:42px;}
+  .entry::before{content:"";position:absolute;left:-33px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent);}
+  .entry.final::before{background:var(--accent2);box-shadow:0 0 0 2px var(--accent2);}
+  .date{font-size:13px;color:var(--accent2);font-weight:700;letter-spacing:.5px;}
+  .entry h3{font-size:20px;margin:2px 0 6px;}
+  .entry p{color:#b8c2cb;margin-bottom:10px;}
+  .photos{display:flex;flex-wrap:wrap;gap:10px;}
+  .ph{position:relative;flex:1 1 200px;min-width:170px;max-width:330px;}
+  .photos img{width:100%;height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;transition:.2s;background:#000;}
+  .photos img.tall{height:250px;object-fit:contain;background:#111;}
+  .photos img:hover{transform:translateY(-3px);border-color:var(--accent);}
+  .cap{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5;}
+  /* 视频 */
+  .video{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:420px;margin:0 auto;}
+  .video video{width:100%;display:block;}
+  .video .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(180deg,transparent,#000a);}
+  .video .play span{width:62px;height:62px;border-radius:50%;background:#ffffffe6;color:#0d1117;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:4px;}
+  .video.playing .play{display:none;}
+  /* 灯箱 */
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;align-items:center;justify-content:center;flex-direction:column;}
+  .lightbox.on{display:flex;}
+  .lightbox img{max-width:94%;max-height:86%;border-radius:6px;}
+  .lightbox .lbcap{color:#ddd;font-size:14px;margin-top:10px;text-align:center;padding:0 10px;}
+  .lightbox .close{position:absolute;top:14px;right:22px;font-size:38px;color:#fff;cursor:pointer;line-height:1;}
+  /* 结尾 */
+  .result{background:linear-gradient(180deg,#161b22,#131a20);border:1px solid var(--line);border-radius:10px;padding:26px;text-align:center;margin-top:8px;}
+  .result h3{font-size:21px;margin-bottom:6px;}
+  .btns{margin-top:14px;}
+  .btns a{display:inline-block;margin:5px;background:var(--accent);color:#0d1117;font-weight:700;text-decoration:none;padding:10px 22px;border-radius:6px;font-size:15px;}
+  .btns a.gh{background:#21262d;color:var(--txt);border:1px solid var(--line);}
+  .note{color:var(--sub);font-size:13px;margin-top:10px;}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:44px;}
+  @media(max-width:600px){header h1{font-size:25px;}.photos img{height:130px;}.photos img.tall{height:210px;}}
+</style>
+
+<link rel="stylesheet" href="../archive-nav.css">
+</head>
+<body>
+<nav class="archive-nav"><a href="../../index.html#programmable-spinner">← 返回项目时间线</a></nav>
+<header>
+  <div class="badge">BUILD LOG · 电子制作</div>
+  <h1>🌀 TJ-56-271<br>三叶指尖陀螺 · POV 旋转显示屏</h1>
+  <div class="en">24-LED Persistence-of-Vision Fidget Spinner</div>
+  <div class="meta">动手时间：<b>2021 年 7 月</b> · 微博首发记录 <b>2021.07.11</b> · 出发货到成品约 <b>10 天</b></div>
+  <div class="tags"><span>STC 单片机</span><span>24×贴片LED</span><span>霍尔测速</span><span>CR1220×3</span><span>POV 视觉暂留</span><span>上位机改字</span></div>
+</header>
+
+<div class="wrap">
+  <dl class="spec">
+    <div><dt>套件型号</dt><dd>TJ-56-271</dd></div>
+    <div><dt>显示原理</dt><dd>POV 视觉暂留</dd></div>
+    <div><dt>光源</dt><dd>24 颗贴片 LED</dd></div>
+    <div><dt>供电</dt><dd>CR1220 × 3 串联</dd></div>
+    <div><dt>稳到</dt><dd>5V（稳压芯片）</dd></div>
+    <div><dt>转速检测</dt><dd>霍尔元件</dd></div>
+  </dl>
+
+  <div class="intro">
+    这是「<b>三叶指尖陀螺</b>」的完整制作记录。它能戴在手指上旋转，转起来靠 24 颗 LED 高速闪烁，利用人眼<b>视觉暂留（POV）</b>在旋转平面里"画"出文字和图案；霍尔元件负责找起点、测转速，程序再按转速自动调节字宽，所以转快转慢字都不会被拉变形。下面按时间顺序还原了从看说明书、拆件、焊接、第一次点亮到手机拍出成品的全过程。
+  </div>
+  <div class="quote">
+    "20210711～着迷#电子元件#～三叶指尖陀螺，旋转起来可以显示文字（可以电脑上自己设计文字）🙂"<br>
+    <cite>—— 妈妈当天发的微博（即下方第 8 张截图），是整个项目唯一留存的"时间锚点"，也是今天整理这份记录的起点。</cite>
+  </div>
+
+  <div class="timeline">
+
+    <!-- 0 -->
+    <div class="entry">
+      <div class="date">STEP 01 · 起点</div>
+      <h3>① 先啃《TJ-56-271 三叶指尖陀螺说明书》和原理图</h3>
+      <p>整套设计的"地图"就在这张纸的正反面：左上是文字说明，右侧和下半部分是原理图。关键信息我都抠出来了——三片 CR1220 纽扣电池串联供电，经稳压芯片稳到 5V 给单片机；单片机控制 24 个贴片 LED 按字模数据高速闪烁；霍尔元件检测起点并测量转速；因为指尖陀螺转速变化大，套件还带"显示适配程序"，自动按转速调节字体/图片宽度，避免失真。原理图里能看到 CH554/单片机最小系统、稳压与滤波部分，以及右半边一排排反并联的 LED 阵列（每 2 颗一组，共 12 组 ×2 面 = 24 颗）。套件还留了程序下载口和上位机改字软件。</p>
+      <div class="photos">
+        <div class="ph"><img class="tall" src="media/0.jpg" alt="TJ-56-271 说明书与原理图"><div class="cap">原件：说明书 + 原理图（拍摄于台灯下，纸面有反光）</div></div>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="entry">
+      <div class="date">STEP 02 · 到货</div>
+      <h3>② 拆快递：元件、陀螺本体、电池全摊在气泡膜上</h3>
+      <p>套件到货那天先把所有东西摆开清点：中间是三叶陀螺本体（黑色，三个圆头叶片，中心红色按钮状部分是电池座/轴），上面那把是电烙铁和焊锡丝，左侧几包是电阻、LED、霍尔元件等小元件，还有几颗纽扣电池。右边蓝色小包里是排针和配件。这一步没急着焊，先把 BOM 对了一遍——后来证明很值，少一颗 LED 整圈字就会缺一笔。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/1.jpg" alt="全部元件摊开"><div class="cap">全部零件、工具、陀螺本体一字排开</div></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="entry">
+      <div class="date">STEP 03 · 焊接</div>
+      <h3>③ 台灯下开焊：左手镊子右手烙铁，红色方盒是松香</h3>
+      <p>正式进入焊接阶段。工作区是一张铺了白纸的桌子：上方电烙铁插着，旁边立着松香盒（红色小方盒）、吸盘和一把尺子。图里手里正拿着陀螺本体往叶片上装 LED——三片叶子每一片都要焊 8 颗 LED，方向必须一致（长脚为正），否则转起来会有暗点。中间那个小电路板是单片机主控板，已经先焊好排针。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/2.jpg" alt="焊接陀螺本体"><div class="cap">LED 逐颗上叶，旁边是烙铁架、松香和直尺</div></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="entry">
+      <div class="date">STEP 04 · 装轴</div>
+      <h3>④ 装中心轴与电池座：用胶带固定，手捏着试转</h3>
+      <p>叶片焊完就该装"心脏"了：中心轴承 + 红色电池仓按钮。照片里两只手正把轴压进陀螺中心，旁边一卷透明胶带、一根紫色杜邦线——调试阶段胶带是最好用的"临时固定件"，先缠住试转，确认平衡了再上胶。这一步最在意的是<b>动平衡</b>：三片叶子重量差一点，转起来就会晃，字也跟着抖。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/3.jpg" alt="安装中心轴"><div class="cap">双手装配中心轴，旁边是胶带与杜邦线</div></div>
+      </div>
+    </div>
+
+    <!-- 4 / 5 -->
+    <div class="entry">
+      <div class="date">STEP 05 · 第一次点亮</div>
+      <h3>⑤ 通电！蓝光亮起 —— 然后换成红光对比</h3>
+      <p>最激动的一刻：接上电源，LED 阵列整排亮起<b>蓝色</b>。图里左手捧着陀螺、右手拿着控制器/电池盒，桌上一大卷透明胶带还在当支架。紧接着下一张换成了<b>红色</b>光——这是在试不同颜色/不同字模的效果，也是验证"视觉暂留"到底成不成立：静止时只看到一条光带，一旦转起来，人眼就会把闪烁连成完整文字。背景里能看到一整条蓝白的 LED 灯带，那会儿桌面就是个小工作台。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/4.jpg" alt="蓝色 LED 点亮"><div class="cap">第一次点亮：整排蓝色 LED 全亮</div></div>
+        <div class="ph"><img src="media/5.jpg" alt="红色 LED"><div class="cap">换红色：对比不同颜色的显示效果</div></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="entry">
+      <div class="date">STEP 06 · 调程序</div>
+      <h3>⑥ 笔记本 + 手机双屏调试：一边烧录一边录像验证</h3>
+      <p>硬件 OK 之后进入软件环节。照片里左边是笔记本电脑，屏幕上开着程序/上位机改字界面，右边手里拿着陀螺、前面立着手机——手机既用来拍"转起来到底显示成什么样"，也用来回放慢动作检查字有没有缺笔画。上位机软件可以把想显示的文字转成字模数据烧进单片机，这就是微博里那句"可以电脑上自己设计文字"的由来。调试重点就一个：<b>转速 → 刷新节奏</b>对不对得上。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/6.jpg" alt="电脑与手机调试"><div class="cap">笔记本跑上位机改字，手机实拍验证显示效果</div></div>
+      </div>
+    </div>
+
+    <!-- 成品视频 -->
+    <div class="entry final">
+      <div class="date">2021.07.11 · 成品</div>
+      <h3>⑦ 转起来了！成品演示视频（21 秒）</h3>
+      <p>白纸上一转，红光/蓝光在旋转中拉成一圈完整的字——视频最后还有微博的结束页。下面的封面是视频里"转速最稳"的一帧：红色电池仓已经被转得完全糊成一团，边缘能看到 LED 拖出的光弧。点播放即可看原片（已压缩为 720p，方便 GitHub 上直接在线看）。</p>
+      <div class="photos" style="display:block">
+        <div class="video" id="vid">
+          <video id="v" poster="media/poster.jpg" preload="none" playsinline controls src="media/demo.mp4"></video>
+        </div>
+        <div class="cap">成品演示：指尖陀螺旋转 → LED 点亮 → 文字在旋转中显现（原片 21.7s，480×640）</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="entry final">
+      <div class="date">2021.07.11 · 留档</div>
+      <h3>⑧ 发微博留念：六宫格过程图</h3>
+      <p>当天把整个过程发成了这条微博，六张图正好串起整条链路：元件拆包 → 陀螺本体 → 手持试转 → 蓝光点亮 → 说明书特写 → 红光成品。这张截图就是今天这份网页的"时间锚"——没有它，我大概已经忘了这个项目是哪年夏天做的。</p>
+      <div class="photos">
+        <div class="ph"><img src="media/8.jpg" alt="2021.07.11 微博截图"><div class="cap">微博原文截图：20210711～着迷#电子元件#～三叶指尖陀螺…</div></div>
+      </div>
+      <div class="result">
+        <h3>🎉 项目完成</h3>
+        <p style="color:#b8c2cb">从一张说明书到转起来能显示文字，前后大约 10 天。它不完美——转速低的时候字会糊，电池也撑不久——但第一次看到光在空气里"写出字"的那一刻，真的值。</p>
+        <div class="note">📦 原理图照片、过程照片、演示视频已全部放在本仓库 media/ 目录，可自由下载。</div>
+        <div class="btns">
+          <a href="media/demo.mp4" download>⬇ 下载演示视频</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <nav class="archive-nav"><a href="../../index.html#programmable-spinner">← 返回项目时间线</a></nav>
+<footer>© 2021–2026 · TJ-56-271 三叶指尖陀螺 Build Log · 本页由过程照片与 2021.07.11 微博记录整理</footer>
+</div>
+
+<div class="lightbox" id="lb"><span class="close" id="lbx">×</span><img id="lbi" src="" alt=""><div class="lbcap" id="lbc"></div></div>
+<script src="project.js"></script>
+</body>
+</html>

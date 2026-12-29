@@ -1,4 +1,4 @@
-async function renderDetail() {
+function renderDetail() {
   const project = PROJECT_DETAIL;
   document.querySelector("#project-title").textContent = project.title;
   document.querySelector("#project-category").textContent = project.category;
@@ -26,27 +26,8 @@ async function renderDetail() {
     }
     grid.append(figure);
   }
-  await Promise.all([
-    renderMarkdown("#markdown-content", project.markdown, project.offlineMarkdown),
-    renderInlineMarkdown("#reflection", project.offlineReflection)
-  ]);
-}
-
-async function renderMarkdown(selector, file, offlineText) {
-  const content = document.querySelector(selector);
-  let markdown = offlineText;
-  if (location.protocol !== "file:" || markdown == null) {
-    try {
-      const response = await fetch(file);
-      if (!response.ok) throw new Error(response.statusText);
-      markdown = await response.text();
-    } catch {
-      content.textContent = "无法读取 " + file;
-      return;
-    }
-  }
-  if (!markdown.trim()) return;
-  content.innerHTML = renderMarkdownText(markdown);
+  renderInlineMarkdown("#markdown-content", project.offlineMarkdown);
+  renderInlineMarkdown("#reflection", project.offlineReflection);
 }
 
 function renderMarkdownText(markdown) {
@@ -89,11 +70,9 @@ function renderMarkdownText(markdown) {
   return output.join("\n");
 }
 
-renderDetail().catch(error => {
-  document.querySelector("#markdown-content").textContent = error.message + "。请通过本地静态服务器打开页面。";
-});
-
 function renderInlineMarkdown(selector, markdown) {
   const content = document.querySelector(selector);
   if (markdown.trim()) content.innerHTML = renderMarkdownText(markdown);
 }
+
+renderDetail();

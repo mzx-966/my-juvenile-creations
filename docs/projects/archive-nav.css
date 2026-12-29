@@ -1,0 +1,16 @@
+.archive-nav {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  text-align: left;
+}
+.archive-nav a {
+  display: inline-block;
+  color: #79c0ff;
+  font-size: 14px;
+  text-decoration: none;
+}
+.archive-nav a:hover, .archive-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

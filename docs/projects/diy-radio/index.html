@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NDW-183 收音机 · 手焊制作记录 | 2021.06.27</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--sub:#8b949e;--accent:#58a6ff;--accent2:#3fb950;--gold:#f0b429;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding-bottom:60px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding:55px 20px 35px;background:linear-gradient(180deg,#1b2230,#0d1117);border-bottom:1px solid var(--line)}
+header h1{font-size:31px;letter-spacing:1px}
+.bigdate{display:inline-block;margin-top:12px;font-size:22px;font-weight:800;color:var(--gold);border:2px solid var(--gold);border-radius:30px;padding:3px 20px;letter-spacing:2px}
+.meta{color:var(--sub);font-size:15px;margin-top:10px}
+.tags{margin-top:14px}.tags span{display:inline-block;background:#21262d;color:var(--accent);font-size:13px;padding:4px 12px;border-radius:20px;margin:4px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0 0}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.spec b{color:var(--accent2);display:block;font-size:16px}
+.intro,.quote,.proof{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:26px 0}
+.intro{border-left:3px solid var(--accent);color:#c9d3dc}
+.intro .hl{color:var(--gold);font-weight:700}
+.quote{border-left:3px solid var(--gold);font-size:16px}
+.quote .src{display:block;margin-top:8px;color:var(--sub);font-size:13px}
+.proof{border-left:3px solid #e0245e}
+.proof h3{color:#fff;margin-bottom:4px}.proof p{color:var(--sub);font-size:14px;margin-bottom:10px}
+.proof img.full{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom;display:block}
+.datebar{display:flex;align-items:center;gap:10px;margin:34px 0 6px}
+.datebar span{color:var(--gold);font-weight:800;font-size:19px;letter-spacing:1px;white-space:nowrap}
+.datebar i{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);display:block}
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.entry{position:relative;margin-bottom:34px}
+.entry::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.entry.gold::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.entry .d{font-size:13px;color:var(--accent2);font-weight:700;letter-spacing:.5px}
+.entry.gold .d{color:var(--gold)}
+.entry h3{font-size:19px;margin:2px 0 6px}
+.entry p{color:var(--sub);font-size:15px}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ph figure{width:180px}.ph figure,.photos figure{background:#0b0f14;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph img,.photos img{width:100%;height:130px;object-fit:cover;display:block;cursor:zoom}
+figcaption{font-size:11.5px;color:var(--sub);padding:5px 7px;line-height:1.45}
+.pnote{font-size:12.5px;color:var(--sub);margin-top:6px}
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;align-items:center;justify-content:center;flex-direction:column}
+.lb.on{display:flex}.lb img{max-width:94%;max-height:86%;border-radius:6px}.lb .c{position:absolute;top:16px;right:26px;font-size:38px;color:#fff;cursor:pointer}.lb .t{color:#fff;margin-top:8px;font-size:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-top:24px}
+.lesson li{margin-left:20px;color:#c9d3dc}
+.result{text-align:center;background:linear-gradient(180deg,#1b2230,#12181f);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:24px}
+.result a{display:inline-block;margin:10px 5px 0;background:var(--accent);color:#08111b;font-weight:700;text-decoration:none;padding:9px 22px;border-radius:6px}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:40px}
+@media(max-width:600px){header h1{font-size:24px}.bigdate{font-size:17px}.ph figure,.photos img{width:46%}.ph img{height:105px}}
+</style>
+<link rel="stylesheet" href="../archive-nav.css">
+</head><body>
+<nav class="archive-nav"><a href="../../index.html#diy-radio">← 返回项目时间线</a></nav>
+<header>
+<h1>📻 NDW-183 调频收音机 · 手焊制作记录</h1>
+<div class="bigdate">2021.06.27</div>
+<div class="meta">淘宝散件套件 · 从头到尾自己焊接组装 · 六小时 · 妈妈当天发在微博上</div>
+<div class="tags"><span>电子产品</span><span>FM 88–108MHz</span><span>手工焊接</span><span>CD1691类单芯片</span><span>12个电台</span></div>
+<div class="spec">
+<div>型号<b>纳多威 NDW-183</b></div><div>频段<b>FM 88–108MHz</b></div><div>耗时<b>约 6 小时</b></div><div>成绩<b>12 个广播台</b></div><div>供电<b>2 × 5号电池</b></div>
+</div>
+</header>
+<div class="wrap">
+
+<div class="intro">这是「NDW-183 调频收音机套件」的完整制作记录：从淘宝买来的散件，到能收到 <b>12 个广播台</b>的成品，9 张过程照按当时操作顺序排列。<br><span class="hl">幸好有妈妈当时发了微博，否则都记不得具体时间了。</span></div>
+
+<div class="quote">「20210627～今天，#专注做事#，六小时，焊接组装完成的收音机，效果很好!可以收到12个广播台😁😁😁 广告音乐新闻挨个轮换着听~~~🤩」<span class="src">—— 妈妈当天发的微博（原图见下方留档）</span></div>
+
+<div class="proof">
+<h3>🗓 日期从哪来 · 微博留档</h3>
+<p>项目照片本身没有时间信息。直到后来翻出妈妈 2021 年 6 月 27 日发的这条微博——九宫格里全是当时的过程照，还写了「六小时」「12 个广播台」。幸好有她当时发了微博，否则我都记不得具体时间了。下面第一张是她微博原截图，后面两张是把截图里的微博文字和关键照片放大。</p>
+<img class="full" src="media/10_weibo.jpg" alt="微博原截图" data-c="微博原截图 · 2021.06.27">
+<div class="photos" style="margin-top:10px">
+  <figure><img src="media/wb_header.jpg" data-c="微博正文：20210627~今天，六小时，焊接组装完成的收音机，可以收到12个广播台"><figcaption>微博正文放大：20210627 · 六小时 · 12个广播台</figcaption></figure>
+  <figure><img src="media/wb_p2.jpg" data-c="微博九宫格第2张：妈妈拍的我正在专注焊接"><figcaption>九宫格第2张：正在专注焊接</figcaption></figure>
+  <figure><img src="media/wb_p5.jpg" data-c="微博九宫格第5张：焊喇叭"><figcaption>九宫格第5张：焊喇叭</figcaption></figure>
+</div>
+</div>
+
+<div class="datebar"><span>2021.06.27 · 六小时全流程</span><i></i></div>
+<div class="timeline">
+
+<div class="entry"><div class="d">STEP 01 · 上午</div><h3>① 拆包：一桌子零件</h3><p>外壳两半、绿色 PCB、喇叭、面板、导线、电池弹簧全部摊在气泡膜上——这就是套件到手时的样子。</p><div class="photos"><figure><img src="media/1.jpg" data-c="拆包全景"><figcaption>气泡膜上的全套散件</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 02</div><h3>② 在面板上清点元件</h3><p>把瓷片电容、中周、可变电容、天线线圈摆到蓝面板旁对照——面板丝印「纳多威 NDW-183 · 88…108 MHz · 调谐 · 音量」，相当于一张 BOM。</p><div class="photos"><figure><img src="media/2.jpg" data-c="元件清点上面板"><figcaption>NDW-183 面板与散件对照</figcaption></figure></div></div>
+
+<div class="entry gold"><div class="d">STEP 03 · 📸 妈妈拍的</div><h3>③ 专注焊接</h3><p>妈妈拍了一张我在认真制作的照片，必须要全神贯注——六个小时里，最沉浸的就是这一段。烙铁、松香、焊锡丝轮番上阵，眼睛几乎没离开过焊盘。</p><div class="photos"><figure><img src="media/3.jpg" data-c="戴眼镜俯身专注焊接（妈妈 2021.06.27 拍）"><figcaption>妈妈拍的：认真制作中</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 04</div><h3>④ 插件：红瓷片电容与中周</h3><p>微距下能看清一排红色圆片瓷片电容、几只金色中周（中频变压器）和磁棒线圈。原则是「先矮后高」——中周长得都像，插错一个就收不到台。</p><div class="photos"><figure><img src="media/4.jpg" data-c="红瓷片电容+中微距"><figcaption>红瓷片电容 · 中周 · 色环电阻</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 05</div><h3>⑤ 焊 PCB</h3><p>绿色 PCB 上密密麻麻的焊盘，一手烙铁一手焊锡丝，旁边白盒是松香。焊点要亮不要圆，虚焊是万恶之源。</p><div class="photos"><figure><img src="media/5.jpg" data-c="焊接绿色PCB+松香盒"><figcaption>PCB 焊接进行中</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 06</div><h3>⑥ 焊喇叭</h3><p>喇叭（8Ω 0.5W）的端子要单独焊线，线不能太短——装壳时空间很紧。</p><div class="photos"><figure><img src="media/6.jpg" data-c="焊喇叭端子特写"><figcaption>烙铁抵在喇叭端子上</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 07</div><h3>⑦ 装壳走线</h3><p>红黄飞线跨过机壳，电池盒、喇叭先后入位，天线（黄色线）要沿着壳边走，不能压在壳缝里。</p><div class="photos"><figure><img src="media/7.jpg" data-c="机壳内走线"><figcaption>机壳内部：喇叭已入位，飞线跨接</figcaption></figure></div></div>
+
+<div class="entry"><div class="d">STEP 08</div><h3>⑧ 总装全景</h3><p>可变电容黑旋钮、黑色电解电容、DIP 芯片、线圈和一排红电容——整个元件森林塞进壳里。装壳前一定先通电试听。</p><div class="photos"><figure><img src="media/8.jpg" data-c="内部总装全景"><figcaption>总装：元件森林 + DIP 芯片</figcaption></figure></div></div>
+
+<div class="entry gold"><div class="d">完成 · 2021.06.27 晚</div><h3>⑨ 🎉 成品：12 个广播台</h3><p>六小时，收到 12 个广播台。广告、音乐、新闻，挨个轮换着听。幸好妈妈当时发了微博，否则都记不得具体时间了。</p><div class="photos"><figure><img src="media/9.jpg" data-c="成品正面：NDW-183 收音机"><figcaption>成品：NDW-183 · 88–108MHz</figcaption></figure></div>
+<div class="result" style="margin-top:12px">✅ 六小时 · 12 个台 · 一次成功<br><span style="color:var(--sub);font-size:14px">“效果很好！可以收到12个广播台”</span></div></div>
+</div>
+
+<div class="lesson"><b style="color:var(--gold)">这活儿教会我的 6 件事</b><ul style="margin-top:8px">
+<li>元件先矮后高，不然烙铁够不着</li><li>中周长得都差不多，装错一个收不到台</li><li>焊点要亮不要圆，虚焊是万恶之源</li><li>线别剪太短，装壳的时候会哭</li><li>装壳前一定先通电试听，不然拆两遍</li><li>调台要有耐心，中周慢慢拧才有声音</li></ul></div>
+
+<nav class="archive-nav"><a href="../../index.html#diy-radio">← 返回项目时间线</a></nav>
+<footer>日期依据：妈妈 2021-06-27 微博 · 本项目为个人制作记录</footer>
+</div>
+<div class="lb" id="lb"><span class="c" id="x">×</span><img id="li" src=""><div class="t" id="lt"></div></div>
+<script src="project.js"></script>
+</body></html>

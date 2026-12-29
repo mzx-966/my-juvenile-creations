@@ -1,0 +1,4 @@
+var figs=document.querySelectorAll('figure img');
+figs.forEach(function(i){if(!i.closest('figure').querySelector('figcaption')?.textContent)return;i.onclick=function(){document.getElementById('lbi').src=i.src;document.getElementById('lbp').textContent=i.closest('figure').querySelector('figcaption').textContent;document.getElementById('lb').style.display='flex'}});
+document.querySelectorAll('figure img').forEach(function(i){i.onclick=function(){document.getElementById('lbi').src=i.src;var c=i.closest('figure').querySelector('figcaption');document.getElementById('lbp').textContent=c?c.textContent:'';document.getElementById('lb').style.display='flex'}});
+document.getElementById('lb').onclick=function(e){if(e.target.id=='lb')this.style.display='none'};document.onkeydown=function(e){if(e.key=='Escape')document.getElementById('lb').style.display='none'};
