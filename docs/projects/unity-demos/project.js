@@ -25,5 +25,8 @@ const PROJECT_DETAIL = {
 其一明显是经典游戏flappy bird的复刻。我参照了视频网站上十分钟做一个游戏中的一个视频的流程，通过这个项目学习unity的使用。
 
 其二使用了unity asset store的开源美术素材，学习2D横板平台跳跃游戏的基础知识。`,
-  "media": []
+  "media": [
+    { type: "video", src: "media/flappybird.mp4", caption: "Flappy Bird 复刻 · 游玩演示" },
+    { type: "video", src: "media/pixel_adventure.mp4", caption: "Pixel Adventure · 2D 横版平台跳跃演示" }
+  ]
 };
