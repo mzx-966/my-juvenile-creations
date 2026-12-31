@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="办公室-教室通信系统：高二课余用文件服务器当消息中间件，让老师的通知自己弹到教室屏幕上。">
+<title>办公室-教室通信系统 · 高二课余做的“校园版消息推送”</title>
+<link rel="stylesheet" href="../archive-nav.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f17;color:#e6edf3;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+header{text-align:center;padding:50px 16px 24px;background:radial-gradient(ellipse at top,#0d1c2e,#0b0f17 70%)}
+.badge{display:inline-block;background:linear-gradient(90deg,#58a6ff,#7CFC00);color:#08130a;font-weight:800;padding:5px 16px;border-radius:16px}
+h1{margin:10px 0;font-size:clamp(24px,5vw,36px)}
+.sub{color:#9fb2c4}
+.sub b{color:#7CFC00}
+.tags span{display:inline-block;border:1px solid #2b3a4a;color:#ffd54a;border-radius:11px;padding:2px 9px;margin:3px;font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:16px 0}
+.stat{background:#111826;border:1px solid #1f2b3a;border-radius:9px;text-align:center;padding:8px}
+.stat b{display:block;color:#7CFC00;font-size:19px}
+.stat small{color:#9fb2c4}
+h2{color:#7CFC00;margin:28px 0 6px;border-bottom:1px solid #1f2b3a;padding-bottom:5px}
+.card{background:#0f1621;border:1px solid #1c2836;border-radius:12px;padding:14px 16px;margin:10px 0}
+.pain{color:#ff8a3d}
+.win{color:#7CFC00}
+figure{margin:10px 0;text-align:center}
+figure img{max-width:100%;border-radius:10px;cursor:zoom-in;border:1px solid #22303f}
+figcaption{color:#9fb2c4;font-size:13px}
+pre{background:#0a0e14;border:1px solid #22303f;border-radius:10px;padding:12px;overflow:auto;color:#c9d6e2;font-size:14px;line-height:1.7}
+.k{color:#ffd54a}
+.c{color:#6b7d8e}
+ul{padding-left:22px}
+li{margin:4px 0}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column}
+.lb img{max-width:97%;max-height:85%}
+.lb b{position:absolute;top:8px;right:16px;color:#fff;font-size:28px;cursor:pointer}
+.lb p{color:#fff;font-size:14px}
+footer{text-align:center;color:#6b7d8e;padding:22px;font-size:13px}
+</style>
+</head>
+<body>
+<nav class="archive-nav"><a href="../../index.html#office-classroom-comms">← 返回项目时间线</a></nav>
+<header>
+  <span class="badge">💬 高二课余 · 约数周</span>
+  <h1>办公室-教室通信系统</h1>
+  <p class="sub">用“文件服务器”当消息中间件，让老师的通知<b>自己弹到教室屏幕上</b>，还带一声“叮”</p>
+  <div class="tags"><span>校园网</span><span>FTP 服务器</span><span>客户端轮询</span><span>弹窗+提示音</span><span>解决真实痛点</span><span>示意图重绘</span></div>
+</header>
+<div class="wrap">
+<div class="stats">
+  <div class="stat"><b>≈几周</b><small>课余时间</small></div>
+  <div class="stat"><b>0 次</b><small>老师再跑腿</small></div>
+  <div class="stat"><b>N 秒</b><small>轮询间隔</small></div>
+  <div class="stat"><b>1 声“叮”</b><small>全教室都听见</small></div>
+</div>
+
+<div class="card"><b>📌 记录说明：</b>这个项目是 2022 年（高二）做的，具体开始和完成日期记不清了，前后花了几个星期。程序还在学校的电脑上，没有留下截图。下面这张<b>原理图是根据工作原理重新画的示意图</b>，伪代码也是按当时逻辑复现的。</div>
+
+<h2>😩 当时的问题</h2>
+<div class="card">
+  <p class="pain">老师办公室离教室很远 → 老师用 FTP 把课件传到服务器 → <b>但学生不知道文件来了</b> → 老师只能亲自走到教室通知 → 学校不让带手机，没法发消息。</p>
+  <p class="win">→ 每天来回好几趟，时间全花在走路上了。</p>
+</div>
+
+<h2>💡 我的思路：FTP 服务器不只是放文件，还能“传话”</h2>
+<div class="card">教室电脑本来就能通过 FTP 访问服务器上的 PPT/Word。那就在 FTP 服务器上多放一个<b>“小纸条”文件</b>：
+  <ul>
+    <li><b>发送端（办公室）</b>：老师传完文件，在小程序里敲一句“第 3 课的 PPT 已上传，请打开”，程序把这句话 + 时间写进 FTP 上的通知文件。</li>
+    <li><b>接收端（教室电脑）</b>：一个小后台程序每隔几秒读一次那个文件；发现内容变了 → <b>立刻弹出窗口 + 播放提示音</b>。</li>
+  </ul>
+  就这么简单，但老师再也不用跑那一趟了。</div>
+
+<h2>🗺 原理图（示意图，按原理重绘）</h2>
+<figure>
+  <img src="media/schematic.jpg" alt="办公室-教室通信系统原理图">
+  <figcaption>▲ 发送端写通知 → 服务器存“小纸条” → 教室端轮询发现新内容 → 弹窗+提示音 → 学生打开文件</figcaption>
+</figure>
+<p class="sub">图片格式：<b>schematic.png / .jpg</b>（内嵌用，文字清晰）、<a href="media/schematic.pdf" target="_blank" rel="noopener" style="color:#7CFC00">schematic.pdf</a>（矢量，打印不糊）。</p>
+
+<h2>🧾 伪代码（按当时逻辑复现）</h2>
+<div class="card"><b>发送端 · 办公室</b>
+<pre><span class="c">// 老师传完文件后</span>
+msg = 输入框内容
+<span class="k">写入</span> 服务器\notice.txt：
+    时间 + 老师名 + msg
+状态栏显示 <span class="k">“已发送”</span></pre></div>
+<div class="card"><b>接收端 · 教室电脑</b>
+<pre>last = <span class="k">读取</span> 本地 last_id.txt   <span class="c">// 上次看到第几条</span>
+<span class="k">循环</span>：
+    data = <span class="k">读取</span> 服务器\notice.txt
+    <span class="k">如果</span> data.最新编号 &gt; last：
+        弹窗(大字体显示通知)     <span class="c">// 置顶、全屏闪一下</span>
+        播放声音("叮")           <span class="c">// 提示音</span>
+        last = data.最新编号
+        <span class="k">写入</span> last_id.txt
+    等待 3～5 秒</pre></div>
+
+<h2>🧩 做的时候考虑的几个点</h2>
+<ul>
+  <li><b>为什么用“轮询”而不是实时推送</b>：FTP 是校园网里现成、最稳的通道，定时读文件最稳，不用新开端口、不用装服务，FTP 本来就有，拷贝进去就能跑。</li>
+  <li><b>通知要“显眼”</b>：窗口置顶 + 大字号 + 声音——光弹窗学生容易忽略，“叮”一声全教室都抬头。</li>
+  <li><b>不重复弹</b>：本地记一个“上次看到的编号”，重启电脑也不会把旧通知全弹一遍。</li>
+  <li><b>只做通知，不传文件</b>：文件还是走原来的服务器，系统只负责“喊一声”，改动最小、老师最容易接受。</li>
+</ul>
+
+<h2>🎓 这个项目给我的</h2>
+<div class="card">这是我第一个<b>解决真·别人问题</b>的项目——不是自己玩的小玩意，而是老师每天都在用。它让我明白：<b>好的技术不一定复杂，关键是找对那个“卡住人的小环节”</b>。后来做收音机、蓝牙音箱、遥控赛车、指尖陀螺，这种“先找痛点再动手”的习惯就是从这儿来的。</div>
+
+<h2>📊 结果与不足</h2>
+<div class="card">
+  <p>系统在教室电脑上跑通过，能实现“老师一发通知，教室立刻弹窗响铃”，基本解决了老师来回跑腿的问题。</p>
+  <p>但它只做到了基本功能可用：还缺少多教室分发、权限区分、断网重试等打磨。回头看，它更像一次“把想法真的做出来”的练习。</p>
+</div>
+
+<p class="sub" style="margin:10px">同系列：收音机 2021.06.27 · 蓝牙音箱 2021.07.10 · 指尖陀螺 2021.07.11 · 遥控赛车 2024.10.01–04</p>
+</div>
+<footer>办公室-教室通信系统 · 2022 年高二课余制作 · 原理图为按原理重绘的示意图</footer>
+<div class="lb" id="lb"><b onclick="document.getElementById('lb').style.display='none'">✕</b><img id="i" alt=""><p id="p"></p></div>
+<script>
+document.querySelectorAll('figure img').forEach(function(x){
+  x.onclick=function(){
+    document.getElementById('i').src=x.src;
+    document.getElementById('p').textContent=x.closest('figure').querySelector('figcaption').textContent;
+    document.getElementById('lb').style.display='flex';
+  };
+});
+document.getElementById('lb').onclick=function(e){if(e.target.id=='lb')this.style.display='none'};
+document.onkeydown=function(e){if(e.key=='Escape')document.getElementById('lb').style.display='none'};
+</script>
+</body>
+</html>
